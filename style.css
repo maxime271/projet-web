@@ -161,17 +161,25 @@ footer {
     background-color: var(--header-color);
 }
 
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+ 
 .game-mode {
     display: inline-block;
-    text-decoration: none;
-    color: white;
+    padding: 12px 20px;
     background-color: #1f4e79;
-    padding: 10px 20px;
-    border-radius: 10px;
-    margin: 5px;
+    color: white;
+    text-decoration: none; /* retire le soulignement */
+    border-radius: 12px;
+    font-weight: bold;
     transition: 0.3s;
 }
  
 .game-mode:hover {
     background-color: #2f6ea8;
+    transform: scale(1.05);
 }
