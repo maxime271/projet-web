@@ -8,11 +8,13 @@
  
 /* Variables globales */
 :root {
-    --background-color: #0f172a;
-    --header-color: #1e293b;
-    --card-color: #334155;
-    --text-color: #f8fafc;
-    --accent-color: #ff6b35;
+    --background-color: #0057d8;
+    --header-color: #0044ad;
+    --card-color: #1d6fff;
+    --text-color: #f8f8f8;
+    --accent-color: #ff5a1f;
+    --accent-dark: #8b1400;
+    --gold-color: #ffd23f;
 }
  
 /* Style général */
@@ -59,11 +61,17 @@ nav {
 button {
     background-color: var(--accent-color);
     color: white;
-    border: none;
+    border: 3px solid var(--accent-dark);
     padding: 10px 15px;
-    border-radius: 8px;
+    border-radius: 12px;
     cursor: pointer;
     font-weight: bold;
+    transition: 0.2s;
+}
+ 
+button:hover {
+    transform: translateY(-2px);
+    background-color: #ff733d;
 }
  
 /* Zone des contrôles */
@@ -86,7 +94,9 @@ main {
 #game-section {
     background-color: var(--card-color);
     padding: 25px;
-    border-radius: 15px;
+    border-radius: 20px;
+    border: 4px solid var(--accent-color);
+    box-shadow: 0 0 20px rgba(255, 90, 31, 0.4);
 }
  
 /* Titres */
@@ -104,7 +114,8 @@ main {
 /* Score */
 #score {
     font-weight: bold;
-    color: #ffd700;
+    color: var(--gold-color);
+    font-size: 1.2rem;
 }
  
 /* Canvas */
@@ -113,9 +124,9 @@ main {
     width: 100%;
     max-width: 600px;
     margin: 20px auto;
-    background-color: #000000;
-    border: 3px solid var(--accent-color);
-    border-radius: 10px;
+    background-color: #f8f8f8;
+    border: 5px solid var(--accent-dark);
+    border-radius: 15px;
 }
  
 /* Pied de page */
