@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mode Infini</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div>
+    <img src="img/logo-sausage.png" alt="Logo Sausage" class="logo">
+  </div>
+
+  <h1>Mode Infini</h1>
+
+  <nav>
+    <a href="speed.html">Mode Speed</a>
+    <a href="infini.html">Mode Infini</a>
+    <a href="noob.html">Mode Noob</a>
+    <a href="glouton.html">Mode Glouton</a>
+  </nav>
+
+  <div class="header-controls">
+    <button id="language-toggle" type="button">
+      Français / English
+    </button>
+
+    <div class="font-size-control">
+      <label for="font-size-slider">Taille du texte</label>
+      <input type="range" id="font-size-slider" min="12" max="32" value="16">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="game-section">
+
+    <h2>Mode Infini</h2>
+
+    <div class="controls-info">
+      <h3>Commandes</h3>
+
+      <p>
+        Déplacement :
+        <strong>W</strong> = Haut,
+        <strong>A</strong> = Gauche,
+        <strong>S</strong> = Bas,
+        <strong>D</strong> = Droite
+      </p>
+
+      <p>
+        Ou utilisez les <strong>flèches directionnelles</strong>.
+      </p>
+    </div>
+
+    <p>Score : <span id="score">0</span></p>
+
+    <canvas id="game-canvas" width="600" height="400"></canvas>
+
+  </section>
+</main>
+
+<footer>
+  <p>Maxime Fumeaux · 3MOCINF1 · Gymnase du Bugnon</p>
+</footer>
+
+</body>
+</html>
