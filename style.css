@@ -183,3 +183,59 @@ nav {
     background-color: #2f6ea8;
     transform: scale(1.05);
 }
+
+
+
+/* ================================= */
+/* TAILLE DU TEXTE */
+/* ================================= */
+
+/* Taille de base */
+html {
+    font-size: 16px;
+}
+
+/* Texte général */
+body {
+    font-size: 1rem;
+}
+
+/* Titre principal */
+h1 {
+    font-size: 2.5rem;
+}
+
+/* Titres secondaires */
+h2 {
+    font-size: 2rem;
+}
+
+/* Petits titres */
+h3 {
+    font-size: 1.5rem;
+}
+
+/* Paragraphes */
+p {
+    font-size: 1rem;
+}
+
+/* Boutons des modes de jeu */
+.game-mode {
+    font-size: 1rem;
+}
+
+/* Bouton de langue */
+#language-toggle {
+    font-size: 1rem;
+}
+
+/* Texte du curseur */
+.font-size-control label {
+    font-size: 1rem;
+}
+
+/* Liens */
+a {
+    font-size: 1rem;
+}
