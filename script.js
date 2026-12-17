@@ -178,7 +178,11 @@ const translations = {
         historyProgress: "Progression : ",
 
         historyButton:
-            "🌭 Accéder au jeu !"
+            "🌭 Accéder au jeu !",
+
+        videoTitle: "🎬 Découvrez Snake en vidéo !",
+
+        videoDescription: "Regardez cette vidéo pour découvrir " + "l'histoire du célèbre jeu Snake.",
 
     },
 
@@ -329,7 +333,11 @@ const translations = {
         historyProgress: "Progress: ",
 
         historyButton:
-            "🌭 Play the game!"
+            "🌭 Play the game!",
+
+        videoTitle: "🎬 Discover Snake in a Video!",
+
+        videoDescription: "Watch this video to discover " + "the history of the famous Snake game.",
 
     }
 
