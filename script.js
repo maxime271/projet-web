@@ -11,23 +11,16 @@
 const fontSlider = document.getElementById("font-size-slider");
 
 if (fontSlider) {
-
     let savedFontSize = localStorage.getItem("fontSize") || 16;
 
     document.documentElement.style.fontSize = savedFontSize + "px";
-
     fontSlider.value = savedFontSize;
 
     fontSlider.addEventListener("input", function() {
-
         let newSize = fontSlider.value;
-
         document.documentElement.style.fontSize = newSize + "px";
-
         localStorage.setItem("fontSize", newSize);
-
     });
-
 }
 
 
@@ -36,13 +29,10 @@ if (fontSlider) {
 /* ========================================== */
 
 const languageButton = document.getElementById("language-toggle");
-
 let currentLanguage = localStorage.getItem("language") || "fr";
 
 const translations = {
-
     fr: {
-
         speed: "Mode Speed",
         infini: "Mode Infini",
         noob: "Mode Noob",
@@ -62,12 +52,15 @@ const translations = {
 
         gameOver: "PERDU !",
         restart: "Appuyez sur ESPACE pour recommencer",
-        start: "Appuyez sur ESPACE pour commencer"
+        start: "Appuyez sur ESPACE pour commencer",
 
+        historyTitle: "📜 L'histoire du Snake",
+        historySubtitle: "Avant de jouer, un peu d'histoire !",
+        historyProgress: "Progression : ",
+        historyButton: "🌭 Accéder au jeu !"
     },
 
     en: {
-
         speed: "Speed Mode",
         infini: "Infinite Mode",
         noob: "Noob Mode",
@@ -87,23 +80,76 @@ const translations = {
 
         gameOver: "GAME OVER!",
         restart: "Press SPACE to restart",
-        start: "Press SPACE to start"
+        start: "Press SPACE to start",
 
+        historyTitle: "📜 The History of Snake",
+        historySubtitle: "Before playing, a little bit of history!",
+        historyProgress: "Progress: ",
+        historyButton: "🌭 Play the game!"
     }
-
 };
 
+
+/* ========================================== */
+/* 3. ÉLÉMENTS DE L'HISTORIQUE                */
+/* ========================================== */
+
+// Déclarés avant translatePage() pour éviter
+// une erreur d'initialisation JavaScript.
+
+const historySection = document.getElementById("history-section");
+const gameSection = document.getElementById("game-section");
+const progressFill = document.getElementById("history-progress-fill");
+const progressText = document.getElementById("history-progress-text");
+const unlockButton = document.getElementById("unlock-game");
+
+
+/* ========================================== */
+/* 4. TRADUCTION DE L'HISTORIQUE              */
+/* ========================================== */
+
+function translateHistory() {
+
+    if (!historySection) return;
+
+    const title = historySection.querySelector("h2");
+    const subtitle = historySection.querySelector(".history-subtitle");
+
+    if (title) {
+        title.textContent = translations[currentLanguage].historyTitle;
+    }
+
+    if (subtitle) {
+        subtitle.textContent = translations[currentLanguage].historySubtitle;
+    }
+
+    if (progressText) {
+        const match = progressText.textContent.match(/\d+/);
+        const percent = match ? match[0] : "0";
+
+        progressText.textContent =
+            translations[currentLanguage].historyProgress + percent + "%";
+    }
+
+    if (unlockButton) {
+        unlockButton.textContent =
+            translations[currentLanguage].historyButton;
+    }
+}
+
+
+/* ========================================== */
+/* 5. TRADUCTION DE LA PAGE                   */
+/* ========================================== */
 
 function translatePage() {
 
     document.querySelectorAll("[data-translate]").forEach(function(element) {
 
-        let key = element.getAttribute("data-translate");
+        const key = element.getAttribute("data-translate");
 
         if (translations[currentLanguage][key]) {
-
             element.textContent = translations[currentLanguage][key];
-
         }
 
     });
@@ -111,22 +157,21 @@ function translatePage() {
     document.documentElement.lang = currentLanguage;
 
     if (languageButton) {
-
         languageButton.textContent =
             currentLanguage === "fr"
                 ? "Français / English"
                 : "English / Français";
-
     }
+
+    translateHistory();
 
     if (typeof drawGame === "function") {
-
         drawGame();
-
     }
-
 }
 
+
+// Bouton de changement de langue
 
 if (languageButton) {
 
@@ -142,11 +187,12 @@ if (languageButton) {
 
 }
 
+// Appliquer la langue enregistrée
 translatePage();
 
 
 /* ========================================== */
-/* 3. CONFIGURATION DU JEU                    */
+/* 6. CONFIGURATION DU JEU                    */
 /* ========================================== */
 
 const canvas = document.getElementById("game-canvas");
@@ -155,7 +201,6 @@ const scoreDisplay = document.getElementById("score");
 if (canvas && scoreDisplay) {
 
     const ctx = canvas.getContext("2d");
-
     const tileSize = 20;
 
     const columns = canvas.width / tileSize;
@@ -208,7 +253,7 @@ if (canvas && scoreDisplay) {
 
 
     /* ========================================== */
-    /* 4. VARIABLES DU JEU                        */
+    /* 7. VARIABLES DU JEU                        */
     /* ========================================== */
 
     let sausage = [];
@@ -227,7 +272,7 @@ if (canvas && scoreDisplay) {
 
 
     /* ========================================== */
-    /* 5. INITIALISATION                          */
+    /* 8. INITIALISATION                          */
     /* ========================================== */
 
     function initGame() {
@@ -235,18 +280,15 @@ if (canvas && scoreDisplay) {
         clearInterval(gameInterval);
 
         sausage = [
-
             { x: 8, y: 10 },
             { x: 7, y: 10 },
             { x: 6, y: 10 }
-
         ];
 
         direction = { x: 1, y: 0 };
         nextDirection = { x: 1, y: 0 };
 
         score = 0;
-
         apples = [];
 
         gameRunning = false;
@@ -256,34 +298,28 @@ if (canvas && scoreDisplay) {
         scoreDisplay.textContent = score;
 
         for (let i = 0; i < settings.sauceCount; i++) {
-
             createApple();
-
         }
 
         drawGame();
-
     }
 
 
     /* ========================================== */
-    /* 6. CREATION DES TACHES DE SAUCE            */
+    /* 9. CRÉATION DES TACHES DE SAUCE            */
     /* ========================================== */
 
     function createApple() {
 
         let apple;
         let positionOccupied;
-
         let attempts = 0;
 
         do {
 
             apple = {
-
                 x: Math.floor(Math.random() * columns),
                 y: Math.floor(Math.random() * rows)
-
             };
 
             positionOccupied = sausage.some(part =>
@@ -300,16 +336,13 @@ if (canvas && scoreDisplay) {
         } while (positionOccupied && attempts < 1000);
 
         if (!positionOccupied) {
-
             apples.push(apple);
-
         }
-
     }
 
 
     /* ========================================== */
-    /* 7. COMMANDES DU CLAVIER                    */
+    /* 10. COMMANDES DU CLAVIER                   */
     /* ========================================== */
 
     document.addEventListener("keydown", function(event) {
@@ -335,9 +368,7 @@ if (canvas && scoreDisplay) {
         };
 
         if (controls[key] || key === " ") {
-
             event.preventDefault();
-
         }
 
         // Commencer ou recommencer
@@ -345,14 +376,11 @@ if (canvas && scoreDisplay) {
         if (key === " ") {
 
             if (!gameRunning) {
-
                 initGame();
                 startGame();
-
             }
 
             return;
-
         }
 
         const newDirection = controls[key];
@@ -362,29 +390,23 @@ if (canvas && scoreDisplay) {
         // Empêcher le demi-tour
 
         if (
-
             newDirection.x === -direction.x &&
             newDirection.y === -direction.y
-
         ) {
-
             return;
-
         }
 
         nextDirection = newDirection;
 
         if (!gameStarted && !gameOver) {
-
             startGame();
-
         }
 
     });
 
 
     /* ========================================== */
-    /* 8. DEMARRER LE JEU                         */
+    /* 11. DÉMARRER LE JEU                        */
     /* ========================================== */
 
     function startGame() {
@@ -395,12 +417,11 @@ if (canvas && scoreDisplay) {
         gameStarted = true;
 
         gameInterval = setInterval(moveSausage, settings.speed);
-
     }
 
 
     /* ========================================== */
-    /* 9. DEPLACEMENT DE LA SAUCISSE              */
+    /* 12. DÉPLACEMENT DE LA SAUCISSE             */
     /* ========================================== */
 
     function moveSausage() {
@@ -410,10 +431,8 @@ if (canvas && scoreDisplay) {
         direction = nextDirection;
 
         const head = {
-
             x: sausage[0].x + direction.x,
             y: sausage[0].y + direction.y
-
         };
 
         const willEat = apples.some(apple =>
@@ -425,17 +444,13 @@ if (canvas && scoreDisplay) {
         if (!settings.infinite) {
 
             if (
-
                 head.x < 0 ||
                 head.x >= columns ||
                 head.y < 0 ||
                 head.y >= rows
-
             ) {
-
                 endGame();
                 return;
-
             }
 
             // Collision avec le corps
@@ -449,10 +464,8 @@ if (canvas && scoreDisplay) {
             );
 
             if (collision) {
-
                 endGame();
                 return;
-
             }
 
         } else {
@@ -467,9 +480,7 @@ if (canvas && scoreDisplay) {
             if (sausage.some(part =>
                 part.x === head.x && part.y === head.y
             )) {
-
                 return;
-
             }
 
         }
@@ -489,7 +500,6 @@ if (canvas && scoreDisplay) {
             // Augmenter le score
 
             score += 10;
-
             scoreDisplay.textContent = score;
 
             // Retirer la sauce mangée
@@ -505,16 +515,14 @@ if (canvas && scoreDisplay) {
             // Faire avancer le corps
 
             sausage.pop();
-
         }
 
         drawGame();
-
     }
 
 
     /* ========================================== */
-    /* 10. DESSIN DE LA SAUCISSE                  */
+    /* 13. DESSIN DE LA SAUCISSE                  */
     /* ========================================== */
 
     function drawSausage() {
@@ -557,7 +565,6 @@ if (canvas && scoreDisplay) {
 
             ctx.strokeStyle = "#8b1400";
             ctx.lineWidth = 1.5;
-
             ctx.stroke();
 
             // Reflet
@@ -566,10 +573,8 @@ if (canvas && scoreDisplay) {
             ctx.lineWidth = 2;
 
             ctx.beginPath();
-
             ctx.moveTo(x + 5, y + 5);
             ctx.lineTo(x + 12, y + 12);
-
             ctx.stroke();
 
             // Yeux
@@ -579,21 +584,16 @@ if (canvas && scoreDisplay) {
                 ctx.fillStyle = "white";
 
                 ctx.beginPath();
-
                 ctx.arc(x + 7, y + 7, 2.5, 0, Math.PI * 2);
                 ctx.arc(x + 14, y + 7, 2.5, 0, Math.PI * 2);
-
                 ctx.fill();
 
                 ctx.fillStyle = "#222";
 
                 ctx.beginPath();
-
                 ctx.arc(x + 7, y + 7, 1, 0, Math.PI * 2);
                 ctx.arc(x + 14, y + 7, 1, 0, Math.PI * 2);
-
                 ctx.fill();
-
             }
 
         });
@@ -602,7 +602,7 @@ if (canvas && scoreDisplay) {
 
 
     /* ========================================== */
-    /* 11. DESSIN DES TACHES DE MOUTARDE          */
+    /* 14. DESSIN DES TACHES DE MOUTARDE          */
     /* ========================================== */
 
     function drawSauces() {
@@ -650,7 +650,6 @@ if (canvas && scoreDisplay) {
             // Forme irrégulière
 
             ctx.beginPath();
-
             ctx.moveTo(x - 8, y);
 
             ctx.bezierCurveTo(
@@ -678,14 +677,12 @@ if (canvas && scoreDisplay) {
             );
 
             ctx.closePath();
-
             ctx.fill();
 
             // Contour
 
             ctx.strokeStyle = "#d69c00";
             ctx.lineWidth = 1.5;
-
             ctx.stroke();
 
             // Petit reflet
@@ -712,7 +709,7 @@ if (canvas && scoreDisplay) {
 
 
     /* ========================================== */
-    /* 12. DESSIN DU JEU                          */
+    /* 15. DESSIN DU JEU                          */
     /* ========================================== */
 
     function drawGame() {
@@ -720,13 +717,7 @@ if (canvas && scoreDisplay) {
         // Fond crème
 
         ctx.fillStyle = "#fff8e8";
-
-        ctx.fillRect(
-            0,
-            0,
-            canvas.width,
-            canvas.height
-        );
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         // Quadrillage discret
 
@@ -736,10 +727,8 @@ if (canvas && scoreDisplay) {
         for (let x = 0; x <= canvas.width; x += tileSize) {
 
             ctx.beginPath();
-
             ctx.moveTo(x, 0);
             ctx.lineTo(x, canvas.height);
-
             ctx.stroke();
 
         }
@@ -747,10 +736,8 @@ if (canvas && scoreDisplay) {
         for (let y = 0; y <= canvas.height; y += tileSize) {
 
             ctx.beginPath();
-
             ctx.moveTo(0, y);
             ctx.lineTo(canvas.width, y);
-
             ctx.stroke();
 
         }
@@ -763,23 +750,16 @@ if (canvas && scoreDisplay) {
         // Message de départ
 
         if (!gameStarted && !gameOver) {
-
-            drawMessage(
-                translations[currentLanguage].start
-            );
-
+            drawMessage(translations[currentLanguage].start);
         }
 
         // Message de fin
 
         if (gameOver) {
 
-            drawMessage(
-                translations[currentLanguage].gameOver
-            );
+            drawMessage(translations[currentLanguage].gameOver);
 
             ctx.fillStyle = "#ffffff";
-
             ctx.font = "bold 16px Arial";
             ctx.textAlign = "center";
 
@@ -795,7 +775,7 @@ if (canvas && scoreDisplay) {
 
 
     /* ========================================== */
-    /* 13. MESSAGE AU CENTRE DU JEU               */
+    /* 16. MESSAGE AU CENTRE DU JEU               */
     /* ========================================== */
 
     function drawMessage(message) {
@@ -819,7 +799,6 @@ if (canvas && scoreDisplay) {
         // Texte orange
 
         ctx.fillStyle = "#ffd23f";
-
         ctx.font = "bold 23px Arial";
         ctx.textAlign = "center";
 
@@ -833,7 +812,7 @@ if (canvas && scoreDisplay) {
 
 
     /* ========================================== */
-    /* 14. FIN DE PARTIE                          */
+    /* 17. FIN DE PARTIE                          */
     /* ========================================== */
 
     function endGame() {
@@ -844,14 +823,103 @@ if (canvas && scoreDisplay) {
         clearInterval(gameInterval);
 
         drawGame();
-
     }
 
 
     /* ========================================== */
-    /* 15. LANCEMENT DU JEU                       */
+    /* 18. LANCEMENT DU JEU                       */
     /* ========================================== */
 
     initGame();
+
+}
+
+
+/* ========================================== */
+/* 19. HISTORIQUE ET DÉBLOCAGE DU JEU         */
+/* ========================================== */
+
+if (historySection && gameSection && unlockButton) {
+
+    let historyCompleted = false;
+
+    // Cacher le jeu au départ
+
+    gameSection.classList.add("locked");
+
+    // Calculer la progression de lecture
+
+    function updateHistoryProgress() {
+
+        if (historyCompleted) return;
+
+        const sectionTop = historySection.offsetTop;
+        const sectionHeight = historySection.offsetHeight;
+        const viewportBottom = window.scrollY + window.innerHeight;
+
+        const progress = sectionHeight <= 0
+            ? 100
+            : Math.max(
+                0,
+                Math.min(
+                    100,
+                    Math.round(
+                        ((viewportBottom - sectionTop) / sectionHeight) * 100
+                    )
+                )
+            );
+
+        if (progressFill) {
+            progressFill.style.width = progress + "%";
+        }
+
+        if (progressText) {
+            progressText.textContent =
+                translations[currentLanguage].historyProgress +
+                progress + "%";
+        }
+
+        // Débloquer le bouton lorsque le bas de l'historique est atteint
+
+        const reachedBottom = viewportBottom >=
+            sectionTop + sectionHeight - 5;
+
+        if (reachedBottom) {
+            unlockButton.disabled = false;
+            unlockButton.textContent =
+                translations[currentLanguage].historyButton;
+        }
+
+    }
+
+    window.addEventListener("scroll", updateHistoryProgress);
+    window.addEventListener("resize", updateHistoryProgress);
+
+    updateHistoryProgress();
+
+    // Débloquer le jeu
+
+    unlockButton.addEventListener("click", function() {
+
+        if (historyCompleted || unlockButton.disabled) return;
+
+        historyCompleted = true;
+
+        historySection.style.display = "none";
+
+        gameSection.classList.remove("locked");
+        gameSection.classList.add("unlocked");
+
+        window.removeEventListener("scroll", updateHistoryProgress);
+        window.removeEventListener("resize", updateHistoryProgress);
+
+        // Revenir au niveau du jeu
+
+        gameSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
 
 }
