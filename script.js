@@ -1,12 +1,12 @@
 
-// ==========================================
-// SAUSAGE - SCRIPT PRINCIPAL
-// ==========================================
+/* ========================================== */
+/* SAUSAGE - SCRIPT PRINCIPAL                 */
+/* ========================================== */
 
 
-// ==========================================
-// 1. TAILLE DU TEXTE
-// ==========================================
+/* ========================================== */
+/* 1. TAILLE DU TEXTE                         */
+/* ========================================== */
 
 const fontSlider = document.getElementById("font-size-slider");
 
@@ -31,9 +31,9 @@ if (fontSlider) {
 }
 
 
-// ==========================================
-// 2. TRADUCTION FRANÇAIS / ANGLAIS
-// ==========================================
+/* ========================================== */
+/* 2. TRADUCTION FRANÇAIS / ANGLAIS           */
+/* ========================================== */
 
 const languageButton = document.getElementById("language-toggle");
 
@@ -42,6 +42,7 @@ let currentLanguage = localStorage.getItem("language") || "fr";
 const translations = {
 
     fr: {
+
         speed: "Mode Speed",
         infini: "Mode Infini",
         noob: "Mode Noob",
@@ -61,11 +62,12 @@ const translations = {
 
         gameOver: "PERDU !",
         restart: "Appuyez sur ESPACE pour recommencer",
-        start: "Appuyez sur ESPACE pour commencer",
-        victory: "BRAVO !"
+        start: "Appuyez sur ESPACE pour commencer"
+
     },
 
     en: {
+
         speed: "Speed Mode",
         infini: "Infinite Mode",
         noob: "Noob Mode",
@@ -85,8 +87,8 @@ const translations = {
 
         gameOver: "GAME OVER!",
         restart: "Press SPACE to restart",
-        start: "Press SPACE to start",
-        victory: "WELL DONE!"
+        start: "Press SPACE to start"
+
     }
 
 };
@@ -117,9 +119,10 @@ function translatePage() {
 
     }
 
-    // Actualiser le texte du jeu si nécessaire
     if (typeof drawGame === "function") {
+
         drawGame();
+
     }
 
 }
@@ -142,9 +145,9 @@ if (languageButton) {
 translatePage();
 
 
-// ==========================================
-// 3. CONFIGURATION DU JEU
-// ==========================================
+/* ========================================== */
+/* 3. CONFIGURATION DU JEU                    */
+/* ========================================== */
 
 const canvas = document.getElementById("game-canvas");
 const scoreDisplay = document.getElementById("score");
@@ -153,79 +156,79 @@ if (canvas && scoreDisplay) {
 
     const ctx = canvas.getContext("2d");
 
-    // Taille des cases
     const tileSize = 20;
 
     const columns = canvas.width / tileSize;
     const rows = canvas.height / tileSize;
 
-    // Détection du mode grâce au nom de la page
+    // Détection automatique de la page
+
     const page = window.location.pathname
         .split("/")
         .pop()
         .replace(".html", "");
 
+    // Configuration des modes
+
     const gameMode = {
 
         normal: {
             speed: 130,
-            appleCount: 1,
+            sauceCount: 1,
             infinite: false
         },
 
         glouton: {
             speed: 130,
-            appleCount: 7,
+            sauceCount: 7,
             infinite: false
         },
 
         infini: {
             speed: 130,
-            appleCount: 1,
+            sauceCount: 1,
             infinite: true
         },
 
         noob: {
             speed: 220,
-            appleCount: 1,
+            sauceCount: 1,
             infinite: false
         },
 
         speed: {
             speed: 65,
-            appleCount: 1,
+            sauceCount: 1,
             infinite: false
         }
 
     };
 
-    // Mode actuel
     const settings = gameMode[page] || gameMode.normal;
 
 
-    // ==========================================
-    // 4. VARIABLES DU JEU
-    // ==========================================
+    /* ========================================== */
+    /* 4. VARIABLES DU JEU                        */
+    /* ========================================== */
 
-    let sausage;
-    let apples;
+    let sausage = [];
+    let apples = [];
 
     let direction;
     let nextDirection;
 
-    let score;
+    let score = 0;
 
     let gameRunning = false;
     let gameStarted = false;
-
     let gameOver = false;
 
     let gameInterval = null;
 
 
-    // ==========================================
-    // 5. INITIALISATION
-    // ==========================================
+    /* ========================================== */
+    /* 5. INITIALISATION                          */
+    /* ========================================== */
 
     function initGame() {
 
@@ -252,8 +255,7 @@ if (canvas && scoreDisplay) {
 
         scoreDisplay.textContent = score;
 
-        // Création des pommes
-        for (let i = 0; i < settings.appleCount; i++) {
+        for (let i = 0; i < settings.sauceCount; i++) {
 
             createApple();
 
@@ -264,15 +266,16 @@ if (canvas && scoreDisplay) {
     }
 
 
-    // ==========================================
-    // 6. CRÉATION DES POMMES
-    // ==========================================
+    /* ========================================== */
+    /* 6. CREATION DES TACHES DE SAUCE            */
+    /* ========================================== */
 
     function createApple() {
 
         let apple;
-
         let positionOccupied;
+
+        let attempts = 0;
 
         do {
 
@@ -292,16 +295,22 @@ if (canvas && scoreDisplay) {
                     item.x === apple.x && item.y === apple.y
                 );
 
-        } while (positionOccupied);
+            attempts++;
 
-        apples.push(apple);
+        } while (positionOccupied && attempts < 1000);
+
+        if (!positionOccupied) {
+
+            apples.push(apple);
+
+        }
 
     }
 
 
-    // ==========================================
-    // 7. COMMANDES DU CLAVIER
-    // ==========================================
+    /* ========================================== */
+    /* 7. COMMANDES DU CLAVIER                    */
+    /* ========================================== */
 
     document.addEventListener("keydown", function(event) {
 
@@ -325,7 +334,6 @@ if (canvas && scoreDisplay) {
 
         };
 
-        // Empêcher les flèches de faire défiler la page
         if (controls[key] || key === " ") {
 
             event.preventDefault();
@@ -333,6 +341,7 @@ if (canvas && scoreDisplay) {
         }
 
         // Commencer ou recommencer
+
         if (key === " ") {
 
             if (!gameRunning) {
@@ -350,10 +359,13 @@ if (canvas && scoreDisplay) {
 
         if (!newDirection || gameOver) return;
 
-        // Empêcher de faire demi-tour
+        // Empêcher le demi-tour
+
         if (
+
             newDirection.x === -direction.x &&
             newDirection.y === -direction.y
+
         ) {
 
             return;
@@ -362,7 +374,6 @@ if (canvas && scoreDisplay) {
 
         nextDirection = newDirection;
 
-        // Démarrer automatiquement au premier mouvement
         if (!gameStarted && !gameOver) {
 
             startGame();
@@ -372,9 +383,9 @@ if (canvas && scoreDisplay) {
     });
 
 
-    // ==========================================
-    // 8. DÉMARRER LE JEU
-    // ==========================================
+    /* ========================================== */
+    /* 8. DEMARRER LE JEU                         */
+    /* ========================================== */
 
     function startGame() {
 
@@ -388,9 +399,9 @@ if (canvas && scoreDisplay) {
     }
 
 
-    // ==========================================
-    // 9. DÉPLACEMENT DE LA SAUCISSE
-    // ==========================================
+    /* ========================================== */
+    /* 9. DEPLACEMENT DE LA SAUCISSE              */
+    /* ========================================== */
 
     function moveSausage() {
 
@@ -405,15 +416,21 @@ if (canvas && scoreDisplay) {
 
         };
 
-        // Vérification des collisions
+        const willEat = apples.some(apple =>
+            apple.x === head.x && apple.y === head.y
+        );
+
+        // MODE NORMAL : collision avec les murs
+
         if (!settings.infinite) {
 
-            // Collision avec les murs
             if (
+
                 head.x < 0 ||
                 head.x >= columns ||
                 head.y < 0 ||
                 head.y >= rows
+
             ) {
 
                 endGame();
@@ -422,9 +439,6 @@ if (canvas && scoreDisplay) {
             }
 
             // Collision avec le corps
-            const willEat = apples.some(apple =>
-                apple.x === head.x && apple.y === head.y
-            );
 
             const bodyToCheck = willEat
                 ? sausage
@@ -443,11 +457,13 @@ if (canvas && scoreDisplay) {
 
         } else {
 
-            // Mode infini : traverser les murs
+            // MODE INFINI : traverser les murs
+
             head.x = (head.x + columns) % columns;
             head.y = (head.y + rows) % rows;
 
             // Éviter les superpositions avec le corps
+
             if (sausage.some(part =>
                 part.x === head.x && part.y === head.y
             )) {
@@ -458,10 +474,12 @@ if (canvas && scoreDisplay) {
 
         }
 
-        // Ajouter la nouvelle tête
+        // Déplacement de la tête
+
         sausage.unshift(head);
 
-        // Vérifier si une pomme est mangée
+        // Détection de la sauce
+
         const appleIndex = apples.findIndex(apple =>
             apple.x === head.x && apple.y === head.y
         );
@@ -469,19 +487,23 @@ if (canvas && scoreDisplay) {
         if (appleIndex !== -1) {
 
             // Augmenter le score
+
             score += 10;
 
             scoreDisplay.textContent = score;
 
-            // Retirer la pomme mangée
+            // Retirer la sauce mangée
+
             apples.splice(appleIndex, 1);
 
-            // Créer une nouvelle pomme
+            // Créer une nouvelle sauce
+
             createApple();
 
         } else {
 
-            // Retirer la dernière partie du corps
+            // Faire avancer le corps
+
             sausage.pop();
 
         }
@@ -491,9 +513,9 @@ if (canvas && scoreDisplay) {
     }
 
 
-    // ==========================================
-    // 10. DESSINER LA SAUCISSE
-    // ==========================================
+    /* ========================================== */
+    /* 10. DESSIN DE LA SAUCISSE                  */
+    /* ========================================== */
 
     function drawSausage() {
 
@@ -502,8 +524,22 @@ if (canvas && scoreDisplay) {
             const x = part.x * tileSize;
             const y = part.y * tileSize;
 
-            // Corps de la saucisse
-            ctx.fillStyle = index === 0 ? "#ff9b38" : "#d94b18";
+            // Dégradé orange
+
+            const gradient = ctx.createLinearGradient(
+                x,
+                y,
+                x + tileSize,
+                y + tileSize
+            );
+
+            gradient.addColorStop(0, "#ffbd69");
+            gradient.addColorStop(0.5, "#ed7028");
+            gradient.addColorStop(1, "#c94316");
+
+            ctx.fillStyle = index === 0 ? "#ffad42" : gradient;
+
+            // Corps arrondi
 
             ctx.beginPath();
 
@@ -518,40 +554,44 @@ if (canvas && scoreDisplay) {
             ctx.fill();
 
             // Contour
+
             ctx.strokeStyle = "#8b1400";
             ctx.lineWidth = 1.5;
+
             ctx.stroke();
 
-            // Petites marques sur la saucisse
-            if (index % 3 === 1) {
+            // Reflet
 
-                ctx.strokeStyle = "#ffca76";
-                ctx.lineWidth = 2;
+            ctx.strokeStyle = "#ffcf89";
+            ctx.lineWidth = 2;
 
-                ctx.beginPath();
+            ctx.beginPath();
 
-                ctx.moveTo(x + 6, y + 5);
-                ctx.lineTo(x + 14, y + 15);
+            ctx.moveTo(x + 5, y + 5);
+            ctx.lineTo(x + 12, y + 12);
 
-                ctx.stroke();
+            ctx.stroke();
 
-            }
+            // Yeux
 
-            // Yeux de la tête
             if (index === 0) {
 
                 ctx.fillStyle = "white";
 
                 ctx.beginPath();
+
                 ctx.arc(x + 7, y + 7, 2.5, 0, Math.PI * 2);
                 ctx.arc(x + 14, y + 7, 2.5, 0, Math.PI * 2);
+
                 ctx.fill();
 
                 ctx.fillStyle = "#222";
 
                 ctx.beginPath();
+
                 ctx.arc(x + 7, y + 7, 1, 0, Math.PI * 2);
                 ctx.arc(x + 14, y + 7, 1, 0, Math.PI * 2);
+
                 ctx.fill();
 
             }
@@ -561,36 +601,104 @@ if (canvas && scoreDisplay) {
     }
 
 
-    // ==========================================
-    // 11. DESSINER LES POMMES
-    // ==========================================
+    /* ========================================== */
+    /* 11. DESSIN DES TACHES DE MOUTARDE          */
+    /* ========================================== */
 
-    function drawApples() {
+    function drawSauces() {
 
-        apples.forEach(function(apple) {
+        apples.forEach(function(sauce) {
 
-            const x = apple.x * tileSize + tileSize / 2;
-            const y = apple.y * tileSize + tileSize / 2;
+            const x = sauce.x * tileSize + tileSize / 2;
+            const y = sauce.y * tileSize + tileSize / 2;
 
-            // Pomme rouge
-            ctx.fillStyle = "#e52323";
+            // Ombre légère
 
-            ctx.beginPath();
-
-            ctx.arc(x, y + 2, 8, 0, Math.PI * 2);
-
-            ctx.fill();
-
-            // Feuille
-            ctx.fillStyle = "#25a83b";
+            ctx.fillStyle = "rgba(150, 100, 0, 0.15)";
 
             ctx.beginPath();
 
             ctx.ellipse(
-                x + 5,
-                y - 8,
-                5,
+                x,
+                y + 2,
+                10,
+                8,
+                0,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fill();
+
+            // Couleur de la moutarde
+
+            const gradient = ctx.createRadialGradient(
+                x - 3,
+                y - 4,
+                1,
+                x,
+                y,
+                12
+            );
+
+            gradient.addColorStop(0, "#fff18a");
+            gradient.addColorStop(0.5, "#ffd21c");
+            gradient.addColorStop(1, "#e9a900");
+
+            ctx.fillStyle = gradient;
+
+            // Forme irrégulière
+
+            ctx.beginPath();
+
+            ctx.moveTo(x - 8, y);
+
+            ctx.bezierCurveTo(
+                x - 12, y - 9,
+                x - 2, y - 12,
+                x + 2, y - 7
+            );
+
+            ctx.bezierCurveTo(
+                x + 12, y - 12,
+                x + 13, y + 2,
+                x + 6, y + 5
+            );
+
+            ctx.bezierCurveTo(
+                x + 9, y + 12,
+                x - 5, y + 12,
+                x - 6, y + 6
+            );
+
+            ctx.bezierCurveTo(
+                x - 13, y + 5,
+                x - 13, y - 3,
+                x - 8, y
+            );
+
+            ctx.closePath();
+
+            ctx.fill();
+
+            // Contour
+
+            ctx.strokeStyle = "#d69c00";
+            ctx.lineWidth = 1.5;
+
+            ctx.stroke();
+
+            // Petit reflet
+
+            ctx.fillStyle = "#fff7bf";
+
+            ctx.beginPath();
+
+            ctx.ellipse(
+                x - 3,
+                y - 3,
                 3,
+                2,
                 -0.5,
                 0,
                 Math.PI * 2
@@ -598,42 +706,40 @@ if (canvas && scoreDisplay) {
 
             ctx.fill();
 
-            // Tige
-            ctx.strokeStyle = "#663300";
-            ctx.lineWidth = 2;
-
-            ctx.beginPath();
-
-            ctx.moveTo(x, y - 5);
-            ctx.lineTo(x, y - 10);
-
-            ctx.stroke();
-
         });
 
     }
 
 
-    // ==========================================
-    // 12. DESSINER LE JEU
-    // ==========================================
+    /* ========================================== */
+    /* 12. DESSIN DU JEU                          */
+    /* ========================================== */
 
     function drawGame() {
 
-        // Fond blanc
-        ctx.fillStyle = "#ffffff";
+        // Fond crème
 
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#fff8e8";
+
+        ctx.fillRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
 
         // Quadrillage discret
-        ctx.strokeStyle = "#eeeeee";
+
+        ctx.strokeStyle = "#f0e5d0";
         ctx.lineWidth = 1;
 
         for (let x = 0; x <= canvas.width; x += tileSize) {
 
             ctx.beginPath();
+
             ctx.moveTo(x, 0);
             ctx.lineTo(x, canvas.height);
+
             ctx.stroke();
 
         }
@@ -641,16 +747,21 @@ if (canvas && scoreDisplay) {
         for (let y = 0; y <= canvas.height; y += tileSize) {
 
             ctx.beginPath();
+
             ctx.moveTo(0, y);
             ctx.lineTo(canvas.width, y);
+
             ctx.stroke();
 
         }
 
-        drawApples();
+        // Dessiner les éléments
+
+        drawSauces();
         drawSausage();
 
         // Message de départ
+
         if (!gameStarted && !gameOver) {
 
             drawMessage(
@@ -660,13 +771,15 @@ if (canvas && scoreDisplay) {
         }
 
         // Message de fin
+
         if (gameOver) {
 
             drawMessage(
                 translations[currentLanguage].gameOver
             );
 
-            ctx.fillStyle = "#333333";
+            ctx.fillStyle = "#ffffff";
+
             ctx.font = "bold 16px Arial";
             ctx.textAlign = "center";
 
@@ -681,24 +794,33 @@ if (canvas && scoreDisplay) {
     }
 
 
-    // ==========================================
-    // 13. MESSAGE AU CENTRE DU JEU
-    // ==========================================
+    /* ========================================== */
+    /* 13. MESSAGE AU CENTRE DU JEU               */
+    /* ========================================== */
 
     function drawMessage(message) {
 
-        ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+        // Fond transparent sombre
 
-        ctx.fillRect(
-            0,
-            canvas.height / 2 - 35,
-            canvas.width,
-            75
+        ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+
+        ctx.beginPath();
+
+        ctx.roundRect(
+            35,
+            canvas.height / 2 - 38,
+            canvas.width - 70,
+            78,
+            12
         );
 
-        ctx.fillStyle = "#ff9b38";
+        ctx.fill();
 
-        ctx.font = "bold 25px Arial";
+        // Texte orange
+
+        ctx.fillStyle = "#ffd23f";
+
+        ctx.font = "bold 23px Arial";
         ctx.textAlign = "center";
 
         ctx.fillText(
@@ -710,9 +832,9 @@ if (canvas && scoreDisplay) {
     }
 
 
-    // ==========================================
-    // 14. FIN DE PARTIE
-    // ==========================================
+    /* ========================================== */
+    /* 14. FIN DE PARTIE                          */
+    /* ========================================== */
 
     function endGame() {
 
@@ -726,9 +848,9 @@ if (canvas && scoreDisplay) {
     }
 
 
-    // ==========================================
-    // 15. LANCEMENT INITIAL
-    // ==========================================
+    /* ========================================== */
+    /* 15. LANCEMENT DU JEU                       */
+    /* ========================================== */
 
     initGame();
 

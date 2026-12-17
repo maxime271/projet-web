@@ -393,3 +393,42 @@ main {
     /* Empêche le canvas de disparaître */
     min-height: 200px;
 }
+
+
+/* ========================================== */
+/* SAUSAGE - AMELIORATION DU DESIGN           */
+/* ========================================== */
+
+#game-canvas {
+
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+
+    height: auto;
+    aspect-ratio: 3 / 2;
+
+    margin: 25px auto;
+
+    background-color: #fff8e8;
+
+    border: 5px solid #8b1400;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 6px 0 #8b1400,
+        0 10px 20px rgba(0, 0, 0, 0.2);
+
+    transition: box-shadow 0.3s ease;
+
+}
+
+#game-canvas:hover {
+
+    box-shadow:
+        0 6px 0 #8b1400,
+        0 12px 25px rgba(0, 0, 0, 0.3);
+
+}
