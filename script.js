@@ -32,12 +32,19 @@ const languageButton = document.getElementById("language-toggle");
 let currentLanguage = localStorage.getItem("language") || "fr";
 
 const translations = {
+
     fr: {
+
+        /* MODES DE JEU */
+
         speed: "Mode Speed",
         infini: "Mode Infini",
         noob: "Mode Noob",
         glouton: "Mode Glouton",
         normal: "Mode Normal",
+
+
+        /* COMMANDES */
 
         commands: "Commandes",
         movement: "Déplacement :",
@@ -47,25 +54,147 @@ const translations = {
         right: "Droite",
 
         arrows: "Ou utilisez les flèches directionnelles du clavier.",
+
         score: "Score :",
         fontSize: "Taille du texte",
+
+
+        /* MESSAGES DU JEU */
 
         gameOver: "PERDU !",
         restart: "Appuyez sur ESPACE pour recommencer",
         start: "Appuyez sur ESPACE pour commencer",
 
-        historyTitle: "📜 L'histoire du Snake",
-        historySubtitle: "Avant de jouer, un peu d'histoire !",
+
+        /* HISTOIRE : INTRODUCTION */
+
+        historyTitle: "📜 L'histoire de Snake",
+
+        historyIntro:
+            "Avant de jouer à Sausage, découvrez l'histoire " +
+            "du jeu qui a tout commencé !",
+
+        historySubtitle:
+            "Avant de jouer, un peu d'histoire !",
+
+
+        /* CHAPITRE 1 */
+
+        historyChapter1:
+            "1. Les origines de Snake",
+
+        historyParagraph1:
+            "Snake est un jeu vidéo dont le principe est " +
+            "particulièrement simple : le joueur contrôle " +
+            "un serpent qui se déplace sur un terrain. " +
+            "Son objectif est de manger des éléments pour " +
+            "grandir sans toucher les obstacles ou son propre corps.",
+
+        historyParagraph2:
+            "Ce concept existe depuis plusieurs décennies. " +
+            "Ses premières inspirations remontent notamment " +
+            "aux jeux d'arcade des années 1970.",
+
+
+        /* CHAPITRE 2 */
+
+        historyChapter2:
+            "2. L'arrivée sur les téléphones",
+
+        historyParagraph3:
+            "Snake est devenu extrêmement populaire grâce " +
+            "aux téléphones Nokia à la fin des années 1990. " +
+            "Le jeu était simple, rapide et ne nécessitait " +
+            "aucune connexion Internet.",
+
+        historyParagraph4:
+            "Des millions de personnes ont découvert ce jeu " +
+            "sur leur téléphone portable.",
+
+
+        /* CHAPITRE 3 */
+
+        historyChapter3:
+            "3. Pourquoi Snake est-il devenu célèbre ?",
+
+        historyParagraph5:
+            "Son succès repose sur une idée très simple : " +
+            "plus le joueur mange, plus son personnage grandit. " +
+            "Cela rend chaque partie progressivement plus difficile.",
+
+        historyParagraph6:
+            "Le jeu est facile à comprendre, mais difficile " +
+            "à maîtriser. C'est ce qui le rend aussi amusant.",
+
+
+        /* CHAPITRE 4 */
+
+        historyChapter4:
+            "4. L'évolution de Snake",
+
+        historyParagraph7:
+            "Avec les années, Snake a été adapté sur de nombreuses " +
+            "plateformes : ordinateurs, téléphones, consoles " +
+            "et navigateurs Internet.",
+
+        historyParagraph8:
+            "De nombreuses versions proposent aujourd'hui " +
+            "des graphismes améliorés, de nouveaux niveaux " +
+            "et des modes de jeu différents.",
+
+
+        /* CHAPITRE 5 */
+
+        historyChapter5:
+            "5. La naissance de Sausage 🌭",
+
+        historyParagraph9:
+            "Sausage reprend le principe du célèbre Snake, " +
+            "mais avec une petite différence : le serpent " +
+            "est remplacé par une saucisse !",
+
+        historyParagraph10:
+            "Les pommes sont également remplacées par des " +
+            "taches de moutarde jaune.",
+
+        historyParagraph11:
+            "Plusieurs modes sont disponibles : " +
+            "Normal, Speed, Noob, Infini et Glouton.",
+
+
+        /* CHAPITRE 6 */
+
+        historyChapter6:
+            "6. Prêt à jouer ?",
+
+        historyParagraph12:
+            "Vous connaissez maintenant l'histoire de Snake " +
+            "et les origines de Sausage. " +
+            "Il est temps de relever le défi !",
+
+
+        /* PROGRESSION */
+
         historyProgress: "Progression : ",
-        historyButton: "🌭 Accéder au jeu !"
+
+        historyButton:
+            "🌭 Accéder au jeu !"
+
     },
 
+
     en: {
+
+        /* GAME MODES */
+
         speed: "Speed Mode",
         infini: "Infinite Mode",
         noob: "Noob Mode",
         glouton: "Glutton Mode",
         normal: "Normal Mode",
+
+
+        /* CONTROLS */
 
         commands: "Controls",
         movement: "Movement:",
@@ -75,18 +204,135 @@ const translations = {
         right: "Right",
 
         arrows: "Or use the arrow keys on your keyboard.",
+
         score: "Score:",
         fontSize: "Text size",
+
+
+        /* GAME MESSAGES */
 
         gameOver: "GAME OVER!",
         restart: "Press SPACE to restart",
         start: "Press SPACE to start",
 
-        historyTitle: "📜 The History of Snake",
-        historySubtitle: "Before playing, a little bit of history!",
+
+        /* HISTORY : INTRODUCTION */
+
+        historyTitle:
+            "📜 The History of Snake",
+
+        historyIntro:
+            "Before playing Sausage, discover the history " +
+            "of the game that started it all!",
+
+        historySubtitle:
+            "Before playing, a little bit of history!",
+
+
+        /* CHAPTER 1 */
+
+        historyChapter1:
+            "1. The Origins of Snake",
+
+        historyParagraph1:
+            "Snake is a video game with a particularly " +
+            "simple concept: the player controls a snake " +
+            "moving around a playing field. " +
+            "The goal is to eat items and grow without " +
+            "hitting obstacles or the snake's own body.",
+
+        historyParagraph2:
+            "This concept has existed for several decades. " +
+            "Its earliest inspirations date back to " +
+            "arcade games from the 1970s.",
+
+
+        /* CHAPTER 2 */
+
+        historyChapter2:
+            "2. The Arrival on Mobile Phones",
+
+        historyParagraph3:
+            "Snake became extremely popular thanks to " +
+            "Nokia mobile phones in the late 1990s. " +
+            "The game was simple, fast and did not " +
+            "require an Internet connection.",
+
+        historyParagraph4:
+            "Millions of people discovered this game " +
+            "on their mobile phones.",
+
+
+        /* CHAPTER 3 */
+
+        historyChapter3:
+            "3. Why Did Snake Become Famous?",
+
+        historyParagraph5:
+            "Its success is based on a very simple idea: " +
+            "the more the player eats, the longer " +
+            "the snake becomes. " +
+            "This makes each game progressively more difficult.",
+
+        historyParagraph6:
+            "The game is easy to understand but difficult " +
+            "to master. That is what makes it so much fun.",
+
+
+        /* CHAPTER 4 */
+
+        historyChapter4:
+            "4. The Evolution of Snake",
+
+        historyParagraph7:
+            "Over the years, Snake has been adapted " +
+            "for many platforms: computers, mobile phones, " +
+            "consoles and web browsers.",
+
+        historyParagraph8:
+            "Many versions now offer improved graphics, " +
+            "new levels and different game modes.",
+
+
+        /* CHAPTER 5 */
+
+        historyChapter5:
+            "5. The Birth of Sausage 🌭",
+
+        historyParagraph9:
+            "Sausage follows the concept of the famous " +
+            "Snake game, but with one small difference: " +
+            "the snake is replaced by a sausage!",
+
+        historyParagraph10:
+            "The apples are also replaced by " +
+            "yellow mustard splashes.",
+
+        historyParagraph11:
+            "Several game modes are available: " +
+            "Normal, Speed, Noob, Infinite and Glutton.",
+
+
+        /* CHAPTER 6 */
+
+        historyChapter6:
+            "6. Ready to Play?",
+
+        historyParagraph12:
+            "You now know the history of Snake " +
+            "and the origins of Sausage. " +
+            "It is time to take on the challenge!",
+
+
+        /* PROGRESS */
+
         historyProgress: "Progress: ",
-        historyButton: "🌭 Play the game!"
+
+        historyButton:
+            "🌭 Play the game!"
+
     }
+
 };
 
 
