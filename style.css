@@ -1,12 +1,23 @@
-/* La feuille de style unique de tout le site. */
-/* Réinitialisation de base */
+/* ========================================== */
+/* SAUSAGE - FEUILLE DE STYLE PRINCIPALE       */
+/* ========================================== */
+
+
+/* ========================================== */
+/* 1. RÉINITIALISATION                         */
+/* ========================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
- 
-/* Variables globales */
+
+
+/* ========================================== */
+/* 2. VARIABLES ET COULEURS                    */
+/* ========================================== */
+
 :root {
     --background-color: #0057d8;
     --header-color: #0044ad;
@@ -16,201 +27,37 @@
     --accent-dark: #8b1400;
     --gold-color: #ffd23f;
 }
- 
-/* Style général */
-body {
-    background-color: var(--background-color);
-    color: var(--text-color);
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-}
- 
-/* En-tête */
-header {
-    background: linear-gradient(
-        180deg,
-        #0057d8 0%,
-        #004fc4 50%,
-        #0044ad 100%
-    );
-
-    padding: 20px;
-    border-bottom: 4px solid var(--accent-color);
-
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
-}
- 
-/* Logo */
-.logo {
-    width: 120px;
-    height: 120px;
-    object-fit: cover;
-
-    /* Coins arrondis */
-    border-radius: 25px;
-
-    /* Le bleu du logo se fond dans le header */
-    background-color: var(--header-color);
-
-    /* Effet d'intégration */
-    padding: 6px;
-
-    /* Ombre orange rappelant la saucisse */
-    box-shadow:
-        0 0 20px rgba(255, 90, 31, 0.4),
-        0 0 40px rgba(255, 90, 31, 0.2);
-
-    display: block;
-    margin: 0 auto 15px auto;
-}
- 
-/* Titre */
-header h1 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 2.5rem;
-    color: var(--accent-color);
-}
- 
-/* Navigation */
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-}
- 
-/* Boutons */
-button {
-    background-color: var(--accent-color);
-    color: white;
-    border: 3px solid var(--accent-dark);
-    padding: 10px 15px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: 0.2s;
-}
- 
-button:hover {
-    transform: translateY(-2px);
-    background-color: #ff733d;
-}
- 
-/* Zone des contrôles */
-.header-controls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-}
- 
-/* Contenu principal */
-main {
-    width: 90%;
-    max-width: 1000px;
-    margin: 30px auto;
-}
- 
-/* Section du jeu */
-#game-section {
-    background-color: var(--card-color);
-    padding: 25px;
-    border-radius: 20px;
-    border: 4px solid var(--accent-color);
-    box-shadow: 0 0 20px rgba(255, 90, 31, 0.4);
-}
- 
-/* Titres */
-#game-section h2,
-#game-section h3 {
-    margin-bottom: 15px;
-}
- 
-/* Informations des commandes */
-.controls-info {
-    margin-bottom: 20px;
-    line-height: 1.8;
-}
- 
-/* Score */
-#score {
-    font-weight: bold;
-    color: var(--gold-color);
-    font-size: 1.2rem;
-}
- 
-/* Canvas */
-#game-canvas {
-    display: block;
-    width: 100%;
-    max-width: 600px;
-    margin: 20px auto;
-    background-color: #f8f8f8;
-    border: 5px solid var(--accent-dark);
-    border-radius: 15px;
-}
- 
-/* Pied de page */
-footer {
-    text-align: center;
-    padding: 20px;
-    margin-top: 30px;
-    background-color: var(--header-color);
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
- 
-.game-mode {
-    display: inline-block;
-    padding: 12px 20px;
-    background-color: #1f4e79;
-    color: white;
-    text-decoration: none; /* retire le soulignement */
-    border-radius: 12px;
-    font-weight: bold;
-    transition: 0.3s;
-}
- 
-.game-mode:hover {
-    background-color: #2f6ea8;
-    transform: scale(1.05);
-}
 
 
+/* ========================================== */
+/* 3. TAILLE DU TEXTE                          */
+/* ========================================== */
 
-/* ================================= */
-/* TAILLE DU TEXTE */
-/* ================================= */
-
-/* Taille de base */
+/* Taille modifiée par JavaScript */
 html {
     font-size: 16px;
 }
 
-/* Texte général */
+/* Style général */
 body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 1rem;
+
+    min-height: 100vh;
 }
 
-/* Titre principal */
+/* Titres */
 h1 {
     font-size: 2.5rem;
 }
 
-/* Titres secondaires */
 h2 {
     font-size: 2rem;
 }
 
-/* Petits titres */
 h3 {
     font-size: 1.5rem;
 }
@@ -220,40 +67,329 @@ p {
     font-size: 1rem;
 }
 
-/* Boutons des modes de jeu */
-.game-mode {
-    font-size: 1rem;
-}
-
-/* Bouton de langue */
-#language-toggle {
-    font-size: 1rem;
-}
-
-/* Texte du curseur */
-.font-size-control label {
-    font-size: 1rem;
-}
-
 /* Liens */
 a {
     font-size: 1rem;
 }
 
 
-/* ================================= */
-/* CURSEUR DE TAILLE DU TEXTE */
-/* ================================= */
+/* ========================================== */
+/* 4. HEADER                                   */
+/* ========================================== */
+
+header {
+    background: linear-gradient(
+        180deg,
+        #0057d8 0%,
+        #004fc4 50%,
+        #0044ad 100%
+    );
+
+    padding: 20px;
+
+    border-bottom: 4px solid var(--accent-color);
+
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ========================================== */
+/* 5. LOGO                                     */
+/* ========================================== */
+
+.logo {
+    width: 120px;
+    height: 120px;
+
+    object-fit: cover;
+
+    /* Coins arrondis */
+    border-radius: 25px;
+
+    /* Intégration dans le header */
+    background-color: var(--header-color);
+
+    padding: 6px;
+
+    /* Ombre orange */
+    box-shadow:
+        0 0 20px rgba(255, 90, 31, 0.4),
+        0 0 40px rgba(255, 90, 31, 0.2);
+
+    display: block;
+
+    margin: 0 auto 15px auto;
+}
+
+
+/* ========================================== */
+/* 6. TITRE PRINCIPAL                          */
+/* ========================================== */
+
+header h1 {
+    text-align: center;
+
+    margin-bottom: 20px;
+
+    font-size: 2.5rem;
+
+    color: var(--accent-color);
+}
+
+
+/* ========================================== */
+/* 7. NAVIGATION                               */
+/* ========================================== */
+
+nav {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+/* ========================================== */
+/* 8. BOUTONS                                  */
+/* ========================================== */
+
+button {
+    background-color: var(--accent-color);
+
+    color: white;
+
+    border: 3px solid var(--accent-dark);
+
+    padding: 10px 15px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    font-size: 1rem;
+
+    transition: 0.2s;
+}
+
+/* Animation au survol */
+button:hover {
+    transform: translateY(-2px);
+
+    background-color: #ff733d;
+}
+
+
+/* ========================================== */
+/* 9. BOUTONS DES MODES DE JEU                 */
+/* ========================================== */
+
+.game-mode {
+    display: inline-block;
+
+    padding: 12px 20px;
+
+    background-color: #1f4e79;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 12px;
+
+    font-weight: bold;
+
+    font-size: 1rem;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+/* Animation des modes */
+.game-mode:hover {
+    background-color: #2f6ea8;
+
+    transform: scale(1.05);
+}
+
+
+/* ========================================== */
+/* 10. CONTRÔLES DU HEADER                     */
+/* ========================================== */
+
+.header-controls {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+}
+
+
+/* ========================================== */
+/* 11. BOUTON FRANÇAIS / ANGLAIS               */
+/* ========================================== */
+
+#language-toggle {
+    font-size: 1rem;
+
+    background-color: var(--accent-color);
+
+    color: white;
+
+    border: 3px solid var(--accent-dark);
+
+    border-radius: 12px;
+
+    padding: 10px 15px;
+
+    cursor: pointer;
+}
+
+#language-toggle:hover {
+    background-color: #ff733d;
+}
+
+
+/* ========================================== */
+/* 12. CURSEUR DE TAILLE DU TEXTE              */
+/* ========================================== */
 
 .font-size-control {
     display: flex;
+
     flex-direction: column;
+
     align-items: center;
+
     gap: 8px;
 }
 
+/* Texte du curseur */
+.font-size-control label {
+    font-size: 1rem;
+
+    font-weight: bold;
+}
+
+/* Curseur */
 #font-size-slider {
     width: 150px;
+
+    max-width: 100%;
+
     cursor: pointer;
-    accent-color: #ffcc00;
+
+    accent-color: var(--gold-color);
+}
+
+
+/* ========================================== */
+/* 13. CONTENU PRINCIPAL                       */
+/* ========================================== */
+
+main {
+    width: 90%;
+
+    max-width: 1000px;
+
+    margin: 30px auto;
+}
+
+
+/* ========================================== */
+/* 14. SECTION DU JEU                          */
+/* ========================================== */
+
+#game-section {
+    background-color: var(--card-color);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    border: 4px solid var(--accent-color);
+
+    box-shadow: 0 0 20px rgba(255, 90, 31, 0.4);
+
+    overflow-wrap: break-word;
+}
+
+
+/* ========================================== */
+/* 15. TITRES DU JEU                           */
+/* ========================================== */
+
+#game-section h2,
+#game-section h3 {
+    margin-bottom: 15px;
+}
+
+
+/* ========================================== */
+/* 16. COMMANDES DU JEU                        */
+/* ========================================== */
+
+.controls-info {
+    margin-bottom: 20px;
+
+    line-height: 1.8;
+
+    font-size: 1rem;
+}
+
+
+/* ========================================== */
+/* 17. SCORE                                   */
+/* ========================================== */
+
+#score {
+    font-weight: bold;
+
+    color: var(--gold-color);
+
+    font-size: 1.2rem;
+}
+
+
+/* ========================================== */
+/* 18. CANVAS DU JEU                           */
+/* ========================================== */
+
+#game-canvas {
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+
+    height: auto;
+    aspect-ratio: 3 / 2;
+
+    margin: 20px auto;
+
+    /* Fond blanc de la zone de jeu */
+    background-color: #ffffff;
+
+    /* Bordure orange foncé */
+    border: 5px solid var(--accent-dark);
+
+    border-radius: 15px;
+
+    /* Empêche le canvas de disparaître */
+    min-height: 200px;
 }
